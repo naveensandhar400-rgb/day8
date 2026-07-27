@@ -1,0 +1,31 @@
+class Bank {
+    void transaction() {
+        System.out.println("Bank Transaction");
+    }
+}
+
+class ATM extends Bank {
+
+    // Method Overriding (Polymorphism)
+    @Override
+    void transaction() {
+        System.out.println("ATM Transaction");
+    }
+
+    void withdraw() {
+        System.out.println("Cash Withdrawn Successfully");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        // Polymorphism
+        Bank obj = new ATM();
+
+        obj.transaction();   // Calls overridden method
+
+        ATM atm = (ATM) obj;
+        atm.withdraw();
+    }
+}
